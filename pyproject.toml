@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer-api"
+version = "0.1.0"
+description = "FastAPI CRUD API for customer records"
+requires-python = ">=3.10"
+dependencies = [
+    "alembic>=1.13",
+    "email-validator>=2.1",
+    "fastapi>=0.110",
+    "psycopg[binary]>=3.1",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+    "uvicorn[standard]>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
